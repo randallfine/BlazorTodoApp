@@ -1,0 +1,40 @@
+# Build output
+bin/
+obj/
+
+# User and IDE-specific files
+.vs/
+.vscode/*.user
+.vscode/*.code-workspace
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# ASP.NET Core user secrets and certificates
+Properties/serviceDependencies.local.json
+Properties/serviceDependencies.*.json
+*.pfx
+*.snk
+
+# Tooling and caches
+.codex
+.codex/
+TestResults/
+artifacts/
+
+# Logs
+*.log

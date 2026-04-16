@@ -1,0 +1,49 @@
+@namespace BlazorTodoApp.Components
+
+@* This is a comment. The @ symbol makes this a Blazor file *@
+
+@* These are parameters - think of them like function arguments *@
+@code {
+    [Parameter]
+    public string Title { get; set; } = "";
+    
+    [Parameter]
+    public bool IsComplete { get; set; } = false;
+    
+    [Parameter]
+    public EventCallback<bool> OnCompleteChanged { get; set; }
+    
+    [Parameter]
+    public EventCallback OnDelete { get; set; }
+
+    private async Task HandleCompleteChanged(ChangeEventArgs e)
+    {
+        if (e.Value is bool value)
+        {
+            await OnCompleteChanged.InvokeAsync(value);
+        }
+    }
+
+    private async Task HandleDelete()
+    {
+        await OnDelete.InvokeAsync();
+    }
+}
+
+@* This is the HTML markup that renders *@
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px;">
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="checkbox" 
+               checked="@IsComplete" 
+               @onchange="HandleCompleteChanged" />
+        
+        <span style="@(IsComplete ? "text-decoration: line-through; color: #999;" : "")">
+            @Title
+        </span>
+        
+        <button @onclick="HandleDelete" 
+                style="margin-left: auto; background: #ff4444; color: white; border: none; padding: 5px 10px; cursor: pointer;">
+            Delete
+        </button>
+    </div>
+</div>
